@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vendor_store_app/provider/vendor_provider.dart';
-import 'package:vendor_store_app/views/screens/auth/login_screen.dart';
 import 'package:vendor_store_app/views/screens/main_vendor_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  runApp(ProviderScope(child: const MyApp()));
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
@@ -47,7 +46,7 @@ class MyApp extends ConsumerWidget {
           final vendor = ref.watch(vendorProvider);
           return vendor == null
               ? const MainVendorScreen()
-              : const LoginScreen();
+              : const MainVendorScreen();
         },
       ),
     );
